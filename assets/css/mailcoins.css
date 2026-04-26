@@ -1,0 +1,185 @@
+/* MailCoins front-end styles */
+
+.mailcoins-page,
+.mailcoins-location,
+.mailcoins-location-archive,
+.mailcoins-guide,
+.mailcoins-guide-archive {
+	max-width: 64rem;
+	margin: 0 auto;
+	padding: 1.5rem 1rem 3rem;
+	color: #1f2937;
+	line-height: 1.6;
+}
+
+.mailcoins-breadcrumbs {
+	font-size: 0.9rem;
+	margin-bottom: 1.25rem;
+}
+
+.mailcoins-breadcrumbs ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.mailcoins-breadcrumbs li + li::before {
+	content: "/";
+	margin-right: 0.4rem;
+	color: #9ca3af;
+}
+
+.mailcoins-archive__header h1 {
+	margin-bottom: 0.25rem;
+}
+
+.mailcoins-archive__lede {
+	color: #4b5563;
+	margin-top: 0;
+}
+
+.mailcoins-mail-in {
+	background: #fff8e6;
+	border: 1px solid #fadf8a;
+	border-radius: 12px;
+	padding: 1.5rem;
+	margin: 1.5rem 0;
+}
+
+.mailcoins-field {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 1rem;
+}
+
+.mailcoins-field label {
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}
+
+.mailcoins-field input,
+.mailcoins-field textarea {
+	font: inherit;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.mailcoins-field--honeypot {
+	position: absolute;
+	left: -9999px;
+	height: 0;
+	overflow: hidden;
+}
+
+.mailcoins-button {
+	background: #b8860b;
+	color: #fff;
+	border: 0;
+	padding: 0.75rem 1.25rem;
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mailcoins-button:hover,
+.mailcoins-button:focus {
+	background: #9a6f08;
+}
+
+.mailcoins-mail-in__status {
+	min-height: 1.25rem;
+	margin-top: 0.75rem;
+	font-weight: 500;
+}
+
+.mailcoins-mail-in__status.is-error {
+	color: #b91c1c;
+}
+
+.mailcoins-mail-in__status.is-success {
+	color: #15803d;
+}
+
+.mailcoins-location__header,
+.mailcoins-guide__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 1rem;
+}
+
+.mailcoins-badge {
+	display: inline-block;
+	background: #fef3c7;
+	color: #92400e;
+	border-radius: 999px;
+	padding: 0.15rem 0.65rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.mailcoins-location__details {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	column-gap: 1rem;
+	row-gap: 0.4rem;
+	margin: 1rem 0 1.5rem;
+}
+
+.mailcoins-location__details dt {
+	font-weight: 600;
+	color: #374151;
+}
+
+.mailcoins-location-list,
+.mailcoins-guide-list {
+	list-style: none;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.mailcoins-location-list__item,
+.mailcoins-guide-list__item {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 1rem 1.25rem;
+}
+
+.mailcoins-location-list__item h2,
+.mailcoins-guide-list__item h2 {
+	margin-top: 0;
+	font-size: 1.15rem;
+}
+
+.mailcoins-topics {
+	list-style: none;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.mailcoins-topics li {
+	background: #f3f4f6;
+	border-radius: 999px;
+	padding: 0.1rem 0.6rem;
+	font-size: 0.8rem;
+}
+
+.mailcoins-mail-in__how-it-works {
+	margin-top: 2rem;
+	background: #f9fafb;
+	border-radius: 12px;
+	padding: 1.25rem 1.5rem;
+}
