@@ -1,0 +1,34 @@
+[
+  {
+    "title": "MailCoins Alpharetta (Flagship)",
+    "excerpt": "Our flagship store and mail-in processing center in Alpharetta, GA.",
+    "content": "<p>Our Alpharetta flagship is the heart of MailCoins — a full-service shop, vault, and the hub where every mail-in submission is appraised. Walk-ins welcome; private appointments available for larger collections.</p>",
+    "address": "11770 Haynes Bridge Rd",
+    "city": "Alpharetta",
+    "region": "GA",
+    "postal_code": "30009",
+    "country": "US",
+    "phone": "(770) 555-0142",
+    "email": "alpharetta@mailcoins.com",
+    "hours": "Mon-Fri 10:00-18:00, Sat 10:00-16:00",
+    "lat": "34.0754",
+    "lng": "-84.2941",
+    "flagship": true
+  },
+  {
+    "title": "MailCoins Johns Creek",
+    "excerpt": "Neighborhood coin shop serving Johns Creek and the north Atlanta suburbs.",
+    "content": "<p>Our Johns Creek shop offers walk-in appraisals, bullion buying and selling, and friendly numismatic advice. Stop by to browse the case or drop off a collection for evaluation.</p>",
+    "address": "10700 Medlock Bridge Rd",
+    "city": "Johns Creek",
+    "region": "GA",
+    "postal_code": "30097",
+    "country": "US",
+    "phone": "(770) 555-0188",
+    "email": "johnscreek@mailcoins.com",
+    "hours": "Tue-Sat 10:00-18:00",
+    "lat": "34.0290",
+    "lng": "-84.1986",
+    "flagship": false
+  }
+]

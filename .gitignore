@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# PHP / Composer
+vendor/
+composer.lock
+
+# Node / build
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Logs and local files
+*.log
+*.bak
+*.tmp
+.env
+.env.*
+!.env.example
