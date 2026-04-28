@@ -95,10 +95,21 @@ class MailCoins_Mail_In {
 			);
 		}
 
+		$tracking = '';
+		if ( class_exists( 'MailCoins_Submissions' ) ) {
+			$tracking = ( new MailCoins_Submissions() )->generate_tracking_id();
+		}
+
 		$to      = apply_filters( 'mailcoins_mail_in_recipient', get_option( 'admin_email' ) );
-		$subject = sprintf( /* translators: %s: customer name */ __( 'New MailCoins mail-in request from %s', 'mailcoins' ), $name );
+		$subject = sprintf(
+			/* translators: 1: customer name 2: tracking id */
+			__( 'New MailCoins mail-in request from %1$s [%2$s]', 'mailcoins' ),
+			$name,
+			$tracking
+		);
 		$body    = sprintf(
-			"Name: %s\nEmail: %s\nPhone: %s\n\nCoins:\n%s\n",
+			"Tracking: %s\nName: %s\nEmail: %s\nPhone: %s\n\nCoins:\n%s\n",
+			$tracking,
 			$name,
 			$email,
 			$phone,
@@ -108,7 +119,10 @@ class MailCoins_Mail_In {
 
 		$sent = wp_mail( $to, $subject, $body, $headers );
 
-		do_action( 'mailcoins_mail_in_submitted', compact( 'name', 'email', 'phone', 'coins', 'sent' ) );
+		do_action(
+			'mailcoins_mail_in_submitted',
+			compact( 'name', 'email', 'phone', 'coins', 'sent', 'tracking' )
+		);
 
 		if ( ! $sent ) {
 			wp_send_json_error(
@@ -118,7 +132,14 @@ class MailCoins_Mail_In {
 		}
 
 		wp_send_json_success(
-			array( 'message' => __( 'Thanks! We will email you a prepaid mail-in kit shortly.', 'mailcoins' ) )
+			array(
+				'message'  => sprintf(
+					/* translators: %s: tracking id */
+					__( 'Thanks! Your tracking ID is %s. We will email you a prepaid mail-in kit shortly.', 'mailcoins' ),
+					$tracking
+				),
+				'tracking' => $tracking,
+			)
 		);
 	}
 }

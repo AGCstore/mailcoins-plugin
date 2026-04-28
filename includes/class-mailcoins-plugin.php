@@ -49,6 +49,9 @@ class MailCoins_Plugin {
 		$this->modules['seo']              = new MailCoins_SEO();
 		$this->modules['nav']              = new MailCoins_Nav();
 		$this->modules['assets']           = new MailCoins_Assets();
+		$this->modules['settings']         = new MailCoins_Settings();
+		$this->modules['faq']              = new MailCoins_FAQ();
+		$this->modules['submissions']      = new MailCoins_Submissions();
 
 		add_filter( 'template_include', array( $this, 'template_include' ) );
 	}
@@ -110,8 +113,10 @@ class MailCoins_Plugin {
 	public static function activate() {
 		require_once MAILCOINS_DIR . 'includes/class-mailcoins-locations.php';
 		require_once MAILCOINS_DIR . 'includes/class-mailcoins-learning-center.php';
+		require_once MAILCOINS_DIR . 'includes/class-mailcoins-submissions.php';
 		( new MailCoins_Locations() )->register_post_type();
 		( new MailCoins_Learning_Center() )->register_post_type();
+		( new MailCoins_Submissions() )->register_post_type();
 		flush_rewrite_rules();
 	}
 

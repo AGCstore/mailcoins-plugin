@@ -2,9 +2,12 @@
 
 A WordPress plugin for MailCoins (AGC Store) that powers:
 
-- **Mail-in coin appraisal flow** — a shortcode-driven form (`[mailcoins_mail_in_form]`) with AJAX submit, honeypot, and email notification.
+- **Mail-in coin appraisal flow** — a shortcode-driven form (`[mailcoins_mail_in_form]`) with AJAX submit, honeypot, email notification, and per-submission tracking IDs.
+- **Mail-in submissions** — every submission is stored as an admin-only `mc_mailin_submission` post with a printable label / QR page for staff.
 - **Store locations** — a `mc_location` custom post type with address / hours / contact metadata, archive + single templates, and `LocalBusiness`/`CoinDealer` JSON-LD.
 - **Learning Center** — a `mc_coin_guide` CPT with a `mc_coin_topic` taxonomy, archive + single templates, and `Article` JSON-LD.
+- **FAQ blocks** — `[mailcoins_faq]` / `[mailcoins_faq_item]` shortcodes that render accessible Q&A with `FAQPage` JSON-LD.
+- **Settings screen** — top-level admin page for notification email, business name, tracking URL pattern, and QR endpoint.
 - **SEO module** — meta description, canonical, and JSON-LD for the post types above.
 - **Nav module** — registers a `mailcoins_primary` menu location and provides a `[mailcoins_breadcrumbs]` shortcode.
 - **Assets module** — enqueues `assets/css/mailcoins.css` and `assets/js/mailcoins.js` only on pages that need them.
@@ -21,6 +24,9 @@ includes/
   class-mailcoins-seo.php
   class-mailcoins-nav.php
   class-mailcoins-assets.php
+  class-mailcoins-settings.php
+  class-mailcoins-faq.php
+  class-mailcoins-submissions.php
 templates/
   page-mail-in.php
   single-mc_location.php
@@ -69,6 +75,34 @@ Themes can override any template by placing a file with the same name under `mai
 - `admin-post.php?action=mailcoins_seed_locations` (with `_wpnonce` for `mailcoins_seed_locations`)
 - `admin-post.php?action=mailcoins_seed_guides` (with `_wpnonce` for `mailcoins_seed_guides`)
 
+## FAQ shortcodes
+
+```
+[mailcoins_faq heading="Common questions"]
+  [mailcoins_faq_item q="How long does an appraisal take?"]
+    Most mail-in submissions are appraised within 3-5 business days.
+  [/mailcoins_faq_item]
+  [mailcoins_faq_item q="Do you pay for return shipping?"]
+    Yes — if you decline our offer, we return your coins free of charge.
+  [/mailcoins_faq_item]
+[/mailcoins_faq]
+```
+
+The plugin emits `FAQPage` JSON-LD in the page footer for any FAQ items rendered on the current view.
+
+## Settings
+
+`MailCoins → Settings` exposes:
+
+- **Business name** — used in JSON-LD output and label headers.
+- **Mail-in notification email** — overrides the `mailcoins_mail_in_recipient` filter.
+- **Tracking URL pattern** — `{code}` placeholder; controls what the QR points to.
+- **QR code image endpoint** — `{code}` placeholder; defaults to `api.qrserver.com`.
+
+## Mail-in tracking & labels
+
+Each successful mail-in submission creates a private `mc_mailin_submission` post with a unique tracking ID (`MC-XXXXXXX`). The customer-facing success message and the staff notification email both include the ID. From the submission edit screen, **Print label** opens a printable page with the tracking ID and a QR code.
+
 ## Status
 
-This is the initial scaffold (v0.1.0). Future work: a settings screen, location finder map, schema-aware FAQ blocks, and an automated mail-in label/QR-code workflow.
+v0.2.0. Next up: deeper customer-facing tracking page, additional CPT REST endpoints, and Gutenberg block versions of the existing shortcodes.

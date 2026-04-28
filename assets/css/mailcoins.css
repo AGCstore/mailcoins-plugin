@@ -183,3 +183,46 @@
 	border-radius: 12px;
 	padding: 1.25rem 1.5rem;
 }
+
+.mailcoins-faq {
+	margin: 1.5rem 0;
+}
+
+.mailcoins-faq__heading {
+	margin-bottom: 0.75rem;
+}
+
+.mailcoins-faq__item {
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 0.75rem 1rem;
+	margin-bottom: 0.5rem;
+	background: #fff;
+}
+
+.mailcoins-faq__item summary {
+	cursor: pointer;
+	font-weight: 600;
+	list-style: none;
+}
+
+.mailcoins-faq__item summary::-webkit-details-marker {
+	display: none;
+}
+
+.mailcoins-faq__item summary::before {
+	content: "+";
+	display: inline-block;
+	width: 1rem;
+	color: #b8860b;
+	font-weight: 700;
+}
+
+.mailcoins-faq__item[open] summary::before {
+	content: "−";
+}
+
+.mailcoins-faq__answer {
+	margin-top: 0.5rem;
+	color: #374151;
+}

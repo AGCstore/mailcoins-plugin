@@ -39,7 +39,7 @@ class MailCoins_Assets {
 		$needs_assets = is_singular( array( 'mc_location', 'mc_coin_guide' ) )
 			|| is_post_type_archive( array( 'mc_location', 'mc_coin_guide' ) )
 			|| $this->is_mail_in_page()
-			|| $this->post_has_mail_in_shortcode();
+			|| $this->post_has_shortcode( array( MailCoins_Mail_In::SHORTCODE, MailCoins_FAQ::SHORTCODE_GROUP, MailCoins_FAQ::SHORTCODE_ITEM ) );
 
 		if ( ! $needs_assets ) {
 			return;
@@ -66,11 +66,12 @@ class MailCoins_Assets {
 	}
 
 	/**
-	 * Whether the current singular post embeds the mail-in shortcode.
+	 * Whether the current singular post embeds any of the given shortcodes.
 	 *
+	 * @param array $tags Shortcode tags to test.
 	 * @return bool
 	 */
-	private function post_has_mail_in_shortcode() {
+	private function post_has_shortcode( $tags ) {
 		if ( ! is_singular() ) {
 			return false;
 		}
@@ -78,6 +79,11 @@ class MailCoins_Assets {
 		if ( ! $post || empty( $post->post_content ) ) {
 			return false;
 		}
-		return has_shortcode( $post->post_content, MailCoins_Mail_In::SHORTCODE );
+		foreach ( (array) $tags as $tag ) {
+			if ( has_shortcode( $post->post_content, $tag ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 }
